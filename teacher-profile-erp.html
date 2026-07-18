@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Profile - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="window.location.href='teacher-dashboard.html'">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main id="teacherProfileContainer">
+
+    <h1>Faculty Profile Dashboard</h1>
+    <hr>
+
+    <div class="card profile-card">
+
+        <!-- Header Section -->
+        <div class="profile-header-section">
+            <div class="profile-avatar-container">
+                <img id="teacherAvatarImg" class="profile-avatar-img" src="" alt="Avatar Image">
+            </div>
+            <div class="profile-header-info">
+                <h2 id="teacherNameHeader">Loading...</h2>
+                <div id="teacherIdHeader" style="font-weight: 600; color: var(--text-muted); margin-bottom: 4px;"></div>
+                <span class="profile-role-badge" style="background:#e8f0ff; color:var(--primary);">Faculty / Professor</span>
+            </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="profile-details-layout">
+            
+            <!-- Column 1: Personal & Office Info -->
+            <div class="profile-info-group">
+                <h3 class="profile-section-title">Faculty Information</h3>
+                
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Full Name</span>
+                    <div id="teacherNameVal" class="profile-detail-value">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Designation</span>
+                    <div id="teacherDesignationVal" class="profile-detail-value">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Department</span>
+                    <div id="teacherDepartmentVal" class="profile-detail-value">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Academic Qualifications</span>
+                    <div id="teacherQualificationsVal" class="profile-detail-value">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Professional Experience</span>
+                    <div id="teacherExperienceVal" class="profile-detail-value">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Office Consultation Hours</span>
+                    <div id="teacherOfficeHoursVal" class="profile-detail-value">-</div>
+                </div>
+            </div>
+
+            <!-- Column 2: Credentials & Research Works -->
+            <div class="profile-info-group" style="flex:1.5;">
+                <h3 class="profile-section-title">Academic Works & Credentials</h3>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Portal Login Username</span>
+                    <div id="teacherUsernameVal" class="profile-detail-value" style="font-weight:600;">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Official Email Address</span>
+                    <div id="teacherEmailVal" class="profile-detail-value">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Research Areas / Specialization</span>
+                    <div id="teacherResearchVal" class="profile-detail-value">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Publications Summary</span>
+                    <div id="teacherPublicationsVal" class="profile-detail-value" style="white-space:pre-wrap; line-height:1.4;">-</div>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span class="profile-detail-label">Timestamps</span>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">
+                        Created: <span id="teacherCreatedVal">-</span><br>
+                        Last Updated: <span id="teacherUpdatedVal">-</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;">
+            <button id="editTeacherProfileButton">
+                Edit Profile
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>

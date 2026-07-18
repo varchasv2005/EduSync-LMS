@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Course Management - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+
+    <link rel="stylesheet"
+          href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+
+    <button
+        onclick="window.location.href='admin-dashboard.html'">
+        Back
+    </button>
+
+    <button
+        onclick="logout()">
+        Logout
+    </button>
+
+    <button
+        id="themeButton"
+        onclick="toggleTheme()">
+        ◐
+    </button>
+
+</header>
+
+<main>
+
+<h1>Course Management</h1>
+
+<hr>
+
+<h3>Add Course</h3>
+
+<label>Course Name</label>
+
+<input
+    id="courseName"
+    type="text"
+    placeholder="Example: B.Tech AIML">
+
+<br><br>
+
+<label>Total Semesters</label>
+
+<input
+    id="courseDuration"
+    type="number"
+    min="1"
+    max="12"
+    placeholder="Example: 8">
+
+<br><br>
+
+<button
+    id="addCourseButton"
+    onclick="addCourse()">
+    Add Course
+</button>
+
+<button
+    id="saveCourseButton"
+    onclick="saveCourse()"
+    style="display:none;">
+    Save Changes
+</button>
+
+<button
+    id="cancelCourseButton"
+    onclick="cancelCourseEdit()"
+    style="display:none;">
+    Cancel
+</button>
+
+<hr>
+
+<h2>Existing Courses</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Semesters</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="courseTableBody">
+
+</tbody>
+
+</table>
+
+</main>
+
+<script type="module"
+        src="js/script.js">
+</script>
+
+</body>
+
+</html>

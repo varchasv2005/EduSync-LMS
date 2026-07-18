@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Events - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="goToDashboard()">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+
+    <h1>Campus Events & Clubs</h1>
+    <hr>
+
+    <!-- Student View: Event list and certificates -->
+    <div id="studentEventsContainer" style="display:none;" class="profile-details-layout">
+        <div class="profile-info-group">
+            <h3>Upcoming Events</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Title</th>
+                        <th>Type</th>
+                        <th>Scheduled Date</th>
+                        <th>Venue</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="eventsListBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center;">Loading upcoming events...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="profile-info-group" style="flex:1.5;">
+            <h3>My Participation Certificates</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attended Event</th>
+                        <th>Participation Status</th>
+                        <th>Certificate URL</th>
+                    </tr>
+                </thead>
+                <tbody id="eventsCertificatesBody">
+                    <tr>
+                        <td colspan="3" style="text-align:center;">Loading certificates...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Admin View: Create Events and check-in attendee list -->
+    <div id="adminEventsContainer" style="display:none;">
+        <div class="profile-details-layout" style="margin-bottom:24px;">
+            <div class="profile-info-group">
+                <h3>Schedule New Event</h3>
+                <form id="eventCreationForm">
+                    <label for="eventTitleInput">Event Title</label>
+                    <input type="text" id="eventTitleInput" placeholder="Event Name" required>
+
+                    <label for="eventTypeSelect">Event Category</label>
+                    <select id="eventTypeSelect" required>
+                        <option value="Technical">Technical Event</option>
+                        <option value="Sports">Sports Meet</option>
+                        <option value="Cultural">Cultural Fest / Club</option>
+                        <option value="Club Events">Club Events</option>
+                    </select>
+
+                    <label for="eventDateInput">Scheduled Date</label>
+                    <input type="date" id="eventDateInput" required>
+
+                    <label for="eventVenueInput">Venue Location</label>
+                    <input type="text" id="eventVenueInput" placeholder="e.g. Seminar Hall, Sports Complex" required>
+
+                    <label for="eventDescInput">Event Description</label>
+                    <textarea id="eventDescInput" placeholder="Brief about the event..."></textarea>
+
+                    <button type="submit" style="margin-top:15px; width:100%;">Create Event</button>
+                </form>
+            </div>
+
+            <div class="profile-info-group" style="flex:2;">
+                <h3>Scheduled Campus Events</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminEventsListBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center; color:var(--text-muted);">Loading events...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Event Registrations & Certificate Issuing</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Candidate</th>
+                        <th>Event Registered</th>
+                        <th>Attendance Status</th>
+                        <th>Upload Certificate</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminEventAttendeesListBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; color:var(--text-muted);">Loading registration roster...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    function goToDashboard() {
+        const role = localStorage.getItem("userRole");
+        if (role === "admin") window.location.href = "admin-dashboard.html";
+        else window.location.href = "student-dashboard.html";
+    }
+</script>
+
+<script type="module" src="js/script.js"></script>
+
+<script type="module">
+    const role = localStorage.getItem("userRole");
+    if (role === "admin") {
+        document.getElementById("adminEventsContainer").style.display = "block";
+    } else {
+        document.getElementById("studentEventsContainer").style.display = "block";
+    }
+</script>
+
+</body>
+
+</html>

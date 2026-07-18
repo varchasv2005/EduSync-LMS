@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assignments - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="topControls">
+        <button type="button" onclick="goBack()">Back</button>
+        <button type="button" onclick="logout()">Logout</button>
+        <button type="button" id="themeButton" onclick="toggleTheme()" title="Toggle theme">◐</button>
+    </header>
+
+    <main>
+        <h1>My Assignments</h1>
+        <hr>
+
+        <section>
+            <h2 style="margin-bottom: 15px;">Pending/Assigned Tasks</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Teacher</th>
+                        <th>Description</th>
+                        <th>Upload Date</th>
+                        <th>Due Date</th>
+                        <th>Format</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentAssignmentsTableBody">
+                    <tr>
+                        <td colspan="8" style="text-align: center; color: var(--text-muted);">Loading assignments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>

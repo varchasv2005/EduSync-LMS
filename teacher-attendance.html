@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="window.location.href='teacher-dashboard.html'">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main id="teacherAttendanceMarkContainer">
+
+    <h1>Mark Daily Attendance</h1>
+    <hr>
+
+    <div class="card" style="margin-bottom: 24px; padding: 20px;">
+        <h3>Select Class & Date</h3>
+        <div class="filter-bar" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+            <div style="flex:1; min-width:250px;">
+                <label for="attendanceSectionSelect">Assigned Section</label>
+                <select id="attendanceSectionSelect">
+                    <option value="">Select Section</option>
+                </select>
+            </div>
+            <div style="flex:1; min-width:200px;">
+                <label for="attendanceDateInput">Lecture Date</label>
+                <input type="date" id="attendanceDateInput">
+            </div>
+            <div>
+                <button type="button" onclick="loadAttendanceRoster()">Load Class Roster</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+            <h3>Class Roster Roll Call</h3>
+            <div>
+                <button type="button" class="secondaryButton" onclick="bulkMarkAttendance('Present')">Bulk Present</button>
+                <button type="button" class="secondaryButton" onclick="bulkMarkAttendance('Absent')" style="background:#fee2e2; border-color:#fca5a5;">Bulk Absent</button>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Attendance Status</th>
+                    <th>Quick Action</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceRosterBody">
+                <tr>
+                    <td colspan="4" style="text-align:center; color:var(--text-muted);">Please select a section and click Load.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+            <button type="button" id="submitAttendanceBtn" onclick="submitAttendanceSheet()" style="min-width:160px;">Submit Roster</button>
+        </div>
+    </div>
+
+</main>
+
+<script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>

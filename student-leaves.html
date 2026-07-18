@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="window.location.href='student-dashboard.html'">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main id="studentLeavesPanel">
+
+    <h1>My Leave Applications</h1>
+    <hr>
+
+    <div class="profile-details-layout">
+        <!-- Leave Form -->
+        <div class="profile-info-group">
+            <h3>Apply for Leave</h3>
+            <form id="leaveApplicationForm">
+                <label for="leaveTypeSelect">Leave Type</label>
+                <select id="leaveTypeSelect" required>
+                    <option value="Sick Leave">Sick Leave</option>
+                    <option value="Casual Leave">Casual Leave</option>
+                    <option value="Duty Leave">Duty Leave</option>
+                    <option value="Medical Leave">Medical Leave</option>
+                    <option value="Emergency Leave">Emergency Leave</option>
+                </select>
+
+                <label for="leaveStartDate">Start Date</label>
+                <input type="date" id="leaveStartDate" required>
+
+                <label for="leaveEndDate">End Date</label>
+                <input type="date" id="leaveEndDate" required>
+
+                <label for="leaveReasonText">Reason for Leave</label>
+                <textarea id="leaveReasonText" placeholder="Enter brief details for the leave application" required></textarea>
+
+                <button type="submit" id="submitLeaveBtn" style="margin-top:15px; width:100%;">Apply for Leave</button>
+            </form>
+        </div>
+
+        <!-- History -->
+        <div class="profile-info-group" style="flex:2;">
+            <h3>Application Tracking Logs</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Duration</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                        <th>Date Applied</th>
+                    </tr>
+                </thead>
+                <tbody id="studentLeavesTableBody">
+                    <tr>
+                        <td colspan="6" style="text-align:center;">Loading applications logs...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>

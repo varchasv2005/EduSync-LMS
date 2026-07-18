@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Timetable - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button id="dashboardRedirectBtn" onclick="goToDashboard()">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+
+    <h1>Timetable & Class Schedules</h1>
+    <hr>
+
+    <!-- Admin Panel: Timetable Scheduling -->
+    <div id="adminTimetableContainer" style="display:none;">
+        <div class="card" style="margin-bottom: 24px; padding: 20px;">
+            <h3>Configure Timetable</h3>
+            <div class="filter-bar">
+                <select id="timetableSectionSelect" onchange="loadTimetableSetup()" style="max-width:300px;">
+                    <option value="">Select Section</option>
+                </select>
+            </div>
+        </div>
+        <div class="card" id="timetableSetupGrid">
+            <p style="color:var(--text-muted); text-align:center;">Please select a section above to configure class slots.</p>
+        </div>
+    </div>
+
+    <!-- Student Timetable View -->
+    <div id="studentTimetableContainer" style="display:none;" class="card">
+        <p style="color:var(--text-muted); text-align:center;">Loading your class timetable...</p>
+    </div>
+
+    <!-- Teacher Timetable View -->
+    <div id="teacherTimetableContainer" style="display:none;" class="card">
+        <p style="color:var(--text-muted); text-align:center;">Loading your faculty teaching schedule...</p>
+    </div>
+
+</main>
+
+<script>
+    function goToDashboard() {
+        const role = localStorage.getItem("userRole");
+        if (role === "admin") window.location.href = "admin-dashboard.html";
+        else if (role === "teacher") window.location.href = "teacher-dashboard.html";
+        else window.location.href = "student-dashboard.html";
+    }
+</script>
+
+<script type="module" src="js/script.js"></script>
+
+<script type="module">
+    // Show/hide sections based on role
+    const role = localStorage.getItem("userRole");
+    if (role === "admin") {
+        document.getElementById("adminTimetableContainer").style.display = "block";
+    } else if (role === "teacher") {
+        document.getElementById("teacherTimetableContainer").style.display = "block";
+    } else {
+        document.getElementById("studentTimetableContainer").style.display = "block";
+    }
+</script>
+
+</body>
+
+</html>

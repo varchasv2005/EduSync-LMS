@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="window.location.href='student-dashboard.html'">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main id="studentAttendanceContainer">
+
+    <h1>Attendance Report</h1>
+    <hr>
+
+    <div id="attendanceWarningBox" class="card" style="display:none; margin-bottom:20px; border-left:4px solid var(--danger); background:var(--surface-soft);"></div>
+
+    <div class="profile-details-layout" style="margin-bottom:24px;">
+        <div class="profile-info-group" style="text-align:center; padding:30px;">
+            <h3 style="margin-top:0;">Overall Attendance</h3>
+            <div id="overallAttendancePercent" style="font-size:3rem; font-weight:800; color:var(--success); margin:15px 0;">100.0%</div>
+            <p style="margin:0;">Requirement: Minimum 75% attendance for examinations.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Daily Attendance Log</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Lecture / Course</th>
+                    <th>Status</th>
+                    <th>Recorded Time</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceRecordsBody">
+                <tr>
+                    <td colspan="4" style="text-align:center;">Loading report details...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>

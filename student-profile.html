@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="window.location.href='student-dashboard.html'">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+
+    <h1>Student Profile Dashboard</h1>
+    <hr>
+
+    <!-- Profile Completeness Indicator -->
+    <div class="card" style="margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">Profile Completeness</h3>
+            <span id="profileCompletenessPercent" style="font-weight:700; color:var(--primary);">0%</span>
+        </div>
+        <div style="background:var(--border); height:12px; border-radius:6px; overflow:hidden; width:100%;">
+            <div id="profileCompletenessBar" style="background:linear-gradient(90deg, var(--primary), var(--success)); height:100%; width:0%; transition:width 0.4s ease;"></div>
+        </div>
+        <div id="profileMissingFieldsBox" style="font-size:0.8rem; color:var(--danger); display:none; margin-top:5px;">
+            <strong>Missing Fields:</strong> <span id="profileMissingFieldsList"></span>
+        </div>
+    </div>
+
+    <div class="card profile-card">
+
+        <!-- Header Section -->
+        <div class="profile-header-section">
+            <div class="profile-avatar-container">
+                <img id="profileAvatarImg" class="profile-avatar-img" src="" alt="Profile Image">
+            </div>
+            <div class="profile-header-info">
+                <h2 id="profileName">Loading...</h2>
+                <div id="profileStudentId" style="font-weight: 600; color: var(--text-muted); margin-bottom: 4px;"></div>
+                <span class="profile-role-badge">Student</span>
+            </div>
+
+        </div>
+
+        <!-- Details Grid -->
+        <div class="profile-details-layout">
+            
+            <!-- Column 1: Personal & Identity Info -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <div class="profile-info-group">
+                    <h3 class="profile-section-title">Personal Information</h3>
+                    
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Full Name *</span>
+                        <div id="profileNameVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Preferred Name</span>
+                        <div id="profilePreferredNameVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Gender *</span>
+                        <div id="profileGenderVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Date of Birth *</span>
+                        <div id="profileDobVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Place of Birth</span>
+                        <div id="profilePlaceOfBirthVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Nationality *</span>
+                        <div id="profileNationalityVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Religion</span>
+                        <div id="profileReligionVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Category *</span>
+                        <div id="profileCategoryVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Caste</span>
+                        <div id="profileCasteVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Disability Status *</span>
+                        <div id="profileDisabilityStatusVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Marital Status *</span>
+                        <div id="profileMaritalStatusVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Blood Group *</span>
+                        <div id="profileBloodGroupVal" class="profile-detail-value">-</div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <!-- Column 2: Contacts & Parents Info -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <div class="profile-info-group">
+                    <h3 class="profile-section-title">Contact Information</h3>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Mobile Number *</span>
+                        <div id="profilePhoneVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Alternate Mobile</span>
+                        <div id="profileAlternatePhoneVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Personal Email *</span>
+                        <div id="profilePersonalEmailVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Permanent Address *</span>
+                        <div id="profilePermanentAddressVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Correspondence Address *</span>
+                        <div id="profileCorrespondenceAddressVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">City / State / Country *</span>
+                        <div>
+                            <span id="profileCityVal">-</span>, 
+                            <span id="profileStateVal">-</span>, 
+                            <span id="profileCountryVal">-</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Postal Code *</span>
+                        <div id="profilePostalCodeVal" class="profile-detail-value">-</div>
+                    </div>
+                </div>
+
+                <div class="profile-info-group">
+                    <h3 class="profile-section-title">Parent / Guardian</h3>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Father's Name *</span>
+                        <div id="profileFatherNameVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Mother's Name *</span>
+                        <div id="profileMotherNameVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Guardian Name</span>
+                        <div id="profileGuardianNameVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Relationship</span>
+                        <div id="profileGuardianRelationshipVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Parent Occupation</span>
+                        <div id="profileParentOccupationVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Parent Email Address</span>
+                        <div id="profileParentEmailVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Parent Phone *</span>
+                        <div id="profileParentPhoneVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Guardian Address</span>
+                        <div id="profileGuardianAddressVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Annual Household Income *</span>
+                        <div id="profileAnnualIncomeVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Emergency Contact Info *</span>
+                        <div id="profileEmergencyContactVal" class="profile-detail-value">-</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Column 3: Academic History, Hostel, Transport, Financial & Medical -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <div class="profile-info-group">
+                    <h3 class="profile-section-title">Academic & College Details</h3>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Department *</span>
+                        <div id="profileDepartmentVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Branch / Program *</span>
+                        <div id="profileBranchVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Program Type *</span>
+                        <div id="profileProgramVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Specialization</span>
+                        <div id="profileSpecializationVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Academic Year / Batch *</span>
+                        <div>
+                            Year: <span id="profileAcademicYearVal">-</span> • Batch: <span id="profileBatchVal">-</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Course / Semester / Section (Assigned) *</span>
+                        <div>
+                            <span id="profileCourseVal">-</span> • 
+                            <span id="profileSemesterVal">-</span> • 
+                            <span id="profileSectionVal">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-info-group">
+                    <h3 class="profile-section-title">Academic History</h3>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Class 10 School / Board / Pct *</span>
+                        <div>
+                            Sch: <span id="profile10SchVal">-</span> • Bd: <span id="profile10BdVal">-</span> • Pct: <span id="profile10PctVal">-</span>%
+                        </div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Class 12 School / Board / Pct *</span>
+                        <div>
+                            Sch: <span id="profile12SchVal">-</span> • Bd: <span id="profile12BdVal">-</span> • Pct: <span id="profile12PctVal">-</span>%
+                        </div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Graduation Degree / College (PG)</span>
+                        <div>
+                            Deg: <span id="profilePrevDegreeVal">-</span> • Col: <span id="profilePrevCollegeVal">-</span>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="profile-info-group">
+                    <h3 class="profile-section-title">Medical Information</h3>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Allergies / Existing Illness</span>
+                        <div>
+                            Allergy: <span id="profileAllergiesVal">-</span><br>
+                            Cond: <span id="profileMedicalConditionsVal">-</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Regular Medications</span>
+                        <div id="profileRegularMedicationsVal" class="profile-detail-value">-</div>
+                    </div>
+
+                    <div class="profile-detail-item">
+                        <span class="profile-detail-label">Emergency Medical Contact *</span>
+                        <div id="profileEmergencyMedicalContactVal" class="profile-detail-value">-</div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+        <!-- Edit Profile Controls -->
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;">
+            <button type="button" id="cancelProfileButton" class="secondaryButton" style="display:none; background:var(--surface-soft); color:var(--text); border:1px solid var(--border);">
+                Cancel
+            </button>
+            <button id="editProfileButton">
+                Edit Profile
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>

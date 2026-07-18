@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - LMS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="topControls">
+        <button type="button" onclick="window.location.href='student-profile.html'">Profile</button>
+        <button type="button" onclick="window.location.href='student-attendance.html'">Attendance</button>
+        <button type="button" onclick="window.location.href='timetable-management.html'">Timetable</button>
+        <button type="button" onclick="window.location.href='exam-management.html'">Grades</button>
+        <button type="button" onclick="window.location.href='fee-dashboard.html'">Fees Dashboard</button>
+        <button type="button" onclick="window.location.href='student-leaves.html'">Leave Panel</button>
+        <button type="button" onclick="window.location.href='library-management.html'">Library Catalog</button>
+        <button type="button" onclick="window.location.href='student-placements.html'">Placements</button>
+        <button type="button" onclick="window.location.href='student-chat.html'">Chat Room</button>
+        <button type="button" onclick="window.location.href='student-messages.html'">Messages</button>
+        <button type="button" onclick="window.location.href='student-assignments.html'">Assignments</button>
+        <button type="button" onclick="logout()">Logout</button>
+        <button type="button" id="themeButton" onclick="toggleTheme()" title="Toggle theme">◐</button>
+    </header>
+
+    <main>
+        <div class="welcome-banner" style="background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%); color: white; padding: 24px 30px; border-radius: var(--radius); margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+            <h1 id="welcomeMessage" style="margin: 0; color: white; font-size: 2rem;">Loading Dashboard...</h1>
+            <p style="margin: 6px 0 0; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem;">Access your academic portal, grades, schedules, and alerts in one place.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Main Content Area (Left Column) -->
+            <div class="main-column" style="display: flex; flex-direction: column; gap: 24px;">
+                <section>
+                    <h2 style="font-size: 1.35rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        📢 University Announcements Feed
+                    </h2>
+                    <div id="dashboardAnnouncementsFeed"></div>
+                </section>
+            </div>
+
+            <!-- Sidebar Area (Right Column) -->
+            <div class="sidebar-column" style="display: flex; flex-direction: column; gap: 24px;">
+                <section>
+                    <h2 style="font-size: 1.35rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        📌 Notice From Teacher
+                    </h2>
+                    <div id="noticeBox" style="margin: 0; border-left: 4px solid var(--primary);"></div>
+                </section>
+
+                <section>
+                    <h2 style="font-size: 1.35rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        ⚡ Live Activity & Alerts
+                    </h2>
+                    <div id="dashboardNotificationsFeed">
+                        <div class="card" style="text-align:center; padding:20px; color:var(--text-muted); border-style:dashed;">No recent activity alerts.</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Dashboard - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="goToDashboard()">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+
+    <h1>Student Financial Invoices</h1>
+    <hr>
+
+    <!-- Student View: Fee Dashboard -->
+    <div id="studentFeeDashboard" style="display:none;">
+        <div class="profile-details-layout" style="margin-bottom:24px;">
+            <div class="profile-info-group" style="text-align:center; padding:20px;">
+                <h4 style="margin:0;">Pending Fees (incl. late penalty)</h4>
+                <div id="feeTotalDueVal" style="font-size:2.4rem; font-weight:800; color:var(--danger); margin:10px 0;">$0.00</div>
+            </div>
+            <div class="profile-info-group" style="text-align:center; padding:20px;">
+                <h4 style="margin:0;">Cleared Fees (Paid)</h4>
+                <div id="feeTotalPaidVal" style="font-size:2.4rem; font-weight:800; color:var(--success); margin:10px 0;">$0.00</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Fee Installments & Transactions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fee Category</th>
+                        <th>Base Amount</th>
+                        <th>Late Fee Penalty</th>
+                        <th>Overall Amount</th>
+                        <th>Payment Due Date</th>
+                        <th>Payment Status</th>
+                    </tr>
+                </thead>
+                <tbody id="feeRecordsTableBody">
+                    <tr>
+                        <td colspan="6" style="text-align:center;">Loading invoices...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Admin View: Issue Bills -->
+    <div id="adminFeePanelContainer" style="display:none;">
+        <div class="profile-details-layout">
+            <div class="profile-info-group">
+                <h3>Generate New Fee Invoice</h3>
+                <form id="feeBillingForm">
+                    <label for="feeStudentSelect">Select Recipient Student</label>
+                    <select id="feeStudentSelect" onchange="loadAdminFeeRecords()" required>
+                        <option value="">Select Student</option>
+                    </select>
+
+                    <label for="billFeeType">Fee Category Type</label>
+                    <select id="billFeeType" required>
+                        <option value="Tuition Fee">Tuition Fee</option>
+                        <option value="Hostel Fee">Hostel Fee</option>
+                        <option value="Transport Fee">Transport Fee</option>
+                        <option value="Exam Fee">Exam Fee</option>
+                        <option value="Miscellaneous Charges">Miscellaneous Charges</option>
+                    </select>
+
+                    <label for="billAmountInput">Base Bill Amount ($)</label>
+                    <input type="number" id="billAmountInput" placeholder="Amount value" required min="1">
+
+                    <label for="billDueDateInput">Payment Due Date</label>
+                    <input type="date" id="billDueDateInput" required>
+
+                    <button type="submit" id="createBillBtn" style="margin-top:15px; width:100%;">Create Invoice</button>
+                </form>
+            </div>
+
+            <div class="profile-info-group">
+                <h3>Current Student Billing Ledger</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fee Category</th>
+                            <th>Base Amount</th>
+                            <th>Late Fee</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminFeeListBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center; color:var(--text-muted);">Please select a student above to load invoices.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    function goToDashboard() {
+        const role = localStorage.getItem("userRole");
+        if (role === "admin") window.location.href = "admin-dashboard.html";
+        else if (role === "teacher") window.location.href = "teacher-dashboard.html";
+        else window.location.href = "student-dashboard.html";
+    }
+</script>
+
+<script type="module" src="js/script.js"></script>
+
+<script type="module">
+    const role = localStorage.getItem("userRole");
+    if (role === "admin") {
+        document.getElementById("adminFeePanelContainer").style.display = "block";
+    } else {
+        document.getElementById("studentFeeDashboard").style.display = "block";
+    }
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Approvals - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="goToDashboard()">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+
+    <h1>Student Leave Approvals</h1>
+    <hr>
+
+    <!-- Teacher Approval Container -->
+    <div id="teacherLeavesContainer" style="display:none;" class="card">
+        <h3>Class Leave Recommendations</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Leave Type</th>
+                    <th>Dates</th>
+                    <th>Reason</th>
+                    <th>Remarks</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="teacherLeavesRosterBody">
+                <tr>
+                    <td colspan="6" style="text-align:center; color:var(--text-muted);">Loading pending leave recommendations...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Admin Approval Container -->
+    <div id="adminLeavesContainer" style="display:none;" class="card">
+        <h3>Pending Administration Approvals</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Leave Type</th>
+                    <th>Dates</th>
+                    <th>Details</th>
+                    <th>Remarks</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="adminLeavesRosterBody">
+                <tr>
+                    <td colspan="6" style="text-align:center; color:var(--text-muted);">Loading pending leave approvals...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<script>
+    function goToDashboard() {
+        const role = localStorage.getItem("userRole");
+        if (role === "admin") window.location.href = "admin-dashboard.html";
+        else window.location.href = "teacher-dashboard.html";
+    }
+</script>
+
+<script type="module" src="js/script.js"></script>
+
+<script type="module">
+    const role = localStorage.getItem("userRole");
+    if (role === "admin") {
+        document.getElementById("adminLeavesContainer").style.display = "block";
+    } else if (role === "teacher") {
+        document.getElementById("teacherLeavesContainer").style.display = "block";
+    }
+</script>
+
+</body>
+
+</html>

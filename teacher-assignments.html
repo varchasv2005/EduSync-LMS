@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Assignments - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="topControls">
+        <button type="button" onclick="goBack()">Back</button>
+        <button type="button" onclick="logout()">Logout</button>
+        <button type="button" id="themeButton" onclick="toggleTheme()" title="Toggle theme">◐</button>
+    </header>
+
+    <main>
+        <h1>Manage Assignments</h1>
+        <hr>
+
+        <div id="classInfoCard" style="background: var(--surface-soft); padding: 15px; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 20px;">
+            <h3 style="margin-top: 0;">Active Class Info</h3>
+            <p id="activeClassDetails" style="margin-bottom: 0; font-weight: 500; color: var(--text);">Loading class details...</p>
+        </div>
+
+        <section id="uploadSection" style="background: var(--surface); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 30px; box-shadow: var(--shadow-sm);">
+            <h2 style="margin-bottom: 15px;">Upload New Assignment</h2>
+            <form id="assignmentUploadForm">
+                <label for="assignmentTitle">Assignment Title</label>
+                <input type="text" id="assignmentTitle" required placeholder="e.g. Midterm Essay" style="margin-bottom: 15px;">
+
+                <label for="assignmentDesc">Description</label>
+                <textarea id="assignmentDesc" rows="4" required placeholder="Provide clear instructions for the students..." style="margin-bottom: 15px;"></textarea>
+
+                <label for="assignmentDueDate">Due Date</label>
+                <input type="date" id="assignmentDueDate" required style="margin-bottom: 15px;">
+
+                <label for="assignmentFile">Choose File (PDF, DOC, DOCX, TXT - Max 20MB)</label>
+                <input type="file" id="assignmentFile" accept=".pdf,.doc,.docx,.txt" required style="margin-bottom: 15px;">
+
+                <br><br>
+                <button type="submit" id="uploadBtn" style="width: 100%;">Upload Assignment</button>
+            </form>
+
+            <div id="uploadProgressContainer" style="display: none; margin-top: 20px; background: var(--surface-soft); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-weight: 600; font-size: 0.9rem;">Uploading...</span>
+                    <span id="uploadProgressText" style="font-weight: 600; font-size: 0.9rem; color: var(--primary);">0%</span>
+                </div>
+                <div style="background: var(--border); height: 10px; border-radius: 5px; overflow: hidden;">
+                    <div id="uploadProgressBar" style="background: var(--primary); height: 100%; width: 0%; transition: width 0.1s ease;"></div>
+                </div>
+            </div>
+            <p id="uploadStatusMessage" style="font-weight: 600; margin-top: 15px; text-align: center; display: none;"></p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2 style="margin-bottom: 15px;">Uploaded Class Assignments</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>File Name</th>
+                        <th>Due Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="teacherAssignmentsTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading assignments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>

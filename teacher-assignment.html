@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Assignments - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+
+    <link rel="stylesheet"
+          href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+
+    <button
+        onclick="window.location.href='admin-dashboard.html'">
+        Back
+    </button>
+
+    <button
+        onclick="logout()">
+        Logout
+    </button>
+
+    <button
+        id="themeButton"
+        onclick="toggleTheme()"
+        title="Toggle Theme">
+        ◐
+    </button>
+
+</header>
+
+<main>
+
+<h1>Academic Assignments</h1>
+
+<hr>
+
+<h3>Teacher</h3>
+
+<select id="teacherSelect">
+
+    <option value="">Select Teacher</option>
+
+</select>
+
+<br><br>
+
+<h3>Subject</h3>
+
+<select id="subjectSelect">
+
+    <option value="">Select Subject</option>
+
+</select>
+
+<br><br>
+
+<h3>Section</h3>
+
+<select id="sectionSelect">
+
+    <option value="">
+        Select Section
+    </option>
+
+</select>
+
+<br><br>
+
+<button
+    id="saveAssignmentButton"
+    onclick="saveAssignment()">
+
+    Save Assignment
+
+</button>
+
+<button
+    id="cancelAssignmentButton"
+    onclick="cancelAssignmentEdit()"
+    style="display:none;">
+
+    Cancel
+
+</button>
+
+<hr>
+
+<h2>
+
+Existing Assignments
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Teacher</th>
+
+<th>Subject</th>
+
+<th>Section</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="assignmentTableBody">
+
+</tbody>
+
+</table>
+
+</main>
+
+<script type="module"
+        src="js/script.js">
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,1265 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ─── Premium Design System Tokens (Apple, Stripe & Linear Inspired) ─────────── */
+:root {
+    /* Color Palette - Light Mode */
+    --background: #f5f5f7;
+    --surface: #ffffff;
+    --surface-soft: #fbfbfd;
+    --surface-hover: #f2f2f7;
+    --border: #e5e5ea;
+    --border-strong: #d1d1d6;
+    
+    --text: #1d1d1f;
+    --text-muted: #86868b;
+    
+    --primary: #0071e3;
+    --primary-hover: #0077ed;
+    --primary-soft: #f5f8ff;
+    
+    --success: #34c759;
+    --warning: #ff9500;
+    --danger: #ff3b30;
+    --info: #5ac8fa;
+    
+    --focus-ring: rgba(0, 113, 227, 0.16);
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.035), 0 1px 4px rgba(0, 0, 0, 0.015);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.06);
+    
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    
+    /* Layout Spacing (8px grid system) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+}
+
+body.dark-mode {
+    /* Color Palette - Dark Mode */
+    --background: #000000;
+    --surface: #1c1c1e;
+    --surface-soft: #2c2c2e;
+    --surface-hover: #3a3a3c;
+    --border: #38383a;
+    --border-strong: #48484a;
+    
+    --text: #f5f5f7;
+    --text-muted: #aeaeb2;
+    
+    --primary: #0a84ff;
+    --primary-hover: #359aff;
+    --primary-soft: #002a54;
+    
+    --success: #30d158;
+    --warning: #ff9f0a;
+    --danger: #ff453a;
+    --info: #64d2ff;
+    
+    --focus-ring: rgba(10, 132, 255, 0.2);
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ─── Global Resets & Layouts ───────────────────────────────────────────────── */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 113, 227, 0.015) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 113, 227, 0.015) 0px, transparent 50%);
+}
+
+body.dark-mode {
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(10, 132, 255, 0.03) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(10, 132, 255, 0.03) 0px, transparent 50%);
+}
+
+body:not(.auth-page) {
+    padding-bottom: var(--space-8);
+}
+
+main {
+    width: min(1120px, calc(100% - var(--space-6) * 2));
+    margin: 0 auto;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: var(--space-4) 0 var(--space-5);
+}
+
+/* ─── Typography System ─────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+}
+
+h2 {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.018em;
+}
+
+h3 {
+    font-size: 1.2rem; /* 19px */
+    font-weight: 600;
+    margin: var(--space-4) 0 var(--space-2);
+}
+
+h4 {
+    font-size: 1rem; /* 16px */
+    font-weight: 550;
+    margin: var(--space-3) 0 var(--space-2);
+}
+
+p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* ─── Standard Buttons & Interaction States ─────────────────────────────────── */
+button,
+input[type="submit"],
+.download-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: var(--primary);
+    color: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: var(--space-2) var(--space-4);
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.download-link-btn:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 4px 12px var(--focus-ring);
+    transform: translateY(-1px);
+}
+
+button:active,
+input[type="submit"]:active,
+.download-link-btn:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+input[type="submit"]:focus-visible,
+.download-link-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+button:disabled,
+input[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Secondary & Back Buttons */
+.secondaryButton,
+.topButtons button {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
+
+.secondaryButton:hover,
+.topButtons button:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+/* ─── Modern Sticky Header Navigation ───────────────────────────────────────── */
+#topControls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    min-height: 56px;
+    padding: var(--space-2) max(24px, calc((100vw - 1120px) / 2));
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    margin-bottom: var(--space-6);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+#topControls button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: var(--space-2) var(--space-3);
+    min-height: 34px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    line-height: 1;
+}
+
+#topControls button:hover {
+    background-color: var(--surface-hover);
+    color: var(--text);
+}
+
+#topControls button:active {
+    transform: scale(0.98);
+}
+
+/* Align back/dashboard links to the far left */
+#topControls button[onclick*="goBack"],
+#topControls button[onclick*="Dashboard"],
+#topControls button[onclick*="dashboard"],
+#topControls button[onclick*="admin-dashboard.html"] {
+    order: 1;
+    margin-right: auto;
+    background-color: var(--surface-soft);
+    border-color: var(--border);
+    color: var(--text);
+    font-weight: 600;
+}
+
+#topControls button[onclick*="goBack"]:hover,
+#topControls button[onclick*="Dashboard"]:hover,
+#topControls button[onclick*="dashboard"]:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+}
+
+/* Align utility bells/theme toggle / logout to the far right */
+#erpNotificationWrapper {
+    order: 10;
+    margin-left: auto;
+}
+
+#topControls #themeButton {
+    order: 11;
+    margin-left: auto; /* Fallback if no notification wrapper */
+}
+
+#erpNotificationWrapper ~ #themeButton {
+    margin-left: 0;
+}
+
+/* Theme Toggle Circle button styles */
+#topControls #themeButton {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--surface-soft);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+#topControls #themeButton:hover {
+    background-color: var(--surface-hover);
+    color: var(--text);
+}
+
+/* Logout Button (Highlight Danger) */
+#topControls button[onclick="logout()"] {
+    order: 12;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+#topControls button[onclick="logout()"]:hover {
+    background-color: rgba(255, 59, 48, 0.08);
+    border-color: transparent;
+}
+
+.topBar {
+    justify-content: space-between;
+}
+
+.topBar h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.topButtons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* ─── Form Controls & Layouts ──────────────────────────────────────────────── */
+main > label,
+.auth-card label,
+#studentDetails label {
+    display: block;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: var(--space-3) 0 var(--space-1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 8px var(--space-3);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.85;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+main > button,
+main > input,
+main > select,
+main > textarea {
+    margin-bottom: var(--space-3);
+}
+
+main > button + button {
+    margin-left: var(--space-2);
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+#searchBox {
+    flex: 1 1 260px;
+}
+
+#courseFilter {
+    flex: 0 1 220px;
+}
+
+/* ─── Cards & Container Panels ─────────────────────────────────────────────── */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.015);
+    border-color: var(--border-strong);
+}
+
+body.dark-mode .card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    border-color: var(--border-strong);
+}
+
+#assignmentList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+#assignmentList .card h2 {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-2);
+}
+
+#assignmentList .card p {
+    margin-bottom: var(--space-2);
+}
+
+#assignmentList .card button {
+    margin-top: var(--space-3);
+    width: 100%;
+}
+
+#noticeBox {
+    margin: var(--space-3) 0 var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#noticeBox p {
+    color: var(--text);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* ─── Tables (Stripe-Like Layouts) ─────────────────────────────────────────── */
+table {
+    width: 100%;
+    margin: var(--space-4) 0 var(--space-6);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background-color: var(--surface-soft);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+td {
+    color: var(--text);
+    font-size: 0.88rem;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: var(--surface-hover);
+}
+
+td button {
+    min-height: 30px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+/* ─── Modals / Dialog Overlays ─────────────────────────────────────────────── */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: var(--space-8) var(--space-4);
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    width: min(800px, 100%);
+    margin: 5vh auto;
+    padding: var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: color 0.15s ease;
+}
+
+.close:hover {
+    color: var(--text);
+}
+
+#studentDetails p,
+#teacherDetails p {
+    color: var(--text);
+    margin-bottom: var(--space-2);
+}
+
+#studentDetails button,
+#teacherDetails button {
+    margin: var(--space-3) var(--space-2) 0 0;
+}
+
+/* ─── Stripe-Like Auth Screen Layouts ─────────────────────────────────────────── */
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--space-6) var(--space-4);
+    background-color: var(--background);
+}
+
+.auth-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    width: min(400px, 100%);
+    padding: var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-logo {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto var(--space-4);
+    border-radius: 12px;
+    background-color: var(--primary-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.auth-logo img {
+    width: 36px;
+    height: 36px;
+    display: block;
+}
+
+.auth-card h1,
+.auth-subtitle {
+    text-align: center;
+}
+
+.auth-card h1 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-1);
+    font-weight: 700;
+}
+
+.auth-subtitle {
+    color: var(--text-muted);
+    margin-bottom: var(--space-5);
+    font-size: 0.9rem;
+}
+
+.auth-card input,
+.auth-card select {
+    margin-bottom: var(--space-1);
+}
+
+.auth-card input[type="submit"],
+.auth-card button[type="submit"] {
+    width: 100%;
+    margin-top: var(--space-5);
+}
+
+.auth-footer {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.auth-footer p {
+    margin-bottom: var(--space-3);
+    font-size: 0.88rem;
+}
+
+.auth-footer button {
+    width: 100%;
+}
+
+.auth-page #themeButton {
+    position: fixed;
+    right: var(--space-6);
+    bottom: var(--space-6);
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+/* ─── High-Fidelity Chat & Message Center Layouts ───────────────────────────── */
+#chatLayout,
+.dmContainer {
+    display: flex;
+    width: min(1120px, calc(100% - var(--space-6) * 2));
+    height: calc(100vh - 120px);
+    min-height: 520px;
+    margin: 0 auto var(--space-6);
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#chatSidebar,
+.studentSidebar {
+    width: 280px;
+    flex: 0 0 280px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface-soft);
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+}
+
+#chatSidebar h3,
+.studentSidebar h3 {
+    margin: 0;
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+#chatList,
+#studentContactList {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-2);
+}
+
+.chatContact {
+    position: relative;
+    margin-bottom: var(--space-1);
+    padding: 10px var(--space-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.chatContact:hover {
+    background-color: var(--surface-hover);
+}
+
+.chatContact.activeContact {
+    background-color: var(--primary-soft);
+    border-color: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.chatContact strong {
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.chatContact small {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.unreadBadge {
+    position: absolute;
+    top: 50%;
+    right: var(--space-3);
+    transform: translateY(-50%);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#chatContainer,
+#teacherChatContainer,
+.chatArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    background-color: var(--surface);
+}
+
+#chatHeader,
+#dmHeader {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 var(--space-4);
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+#dmHeader small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+#chatBox,
+#teacherChatBox,
+#studentDMBox {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    overflow-y: auto;
+    padding: var(--space-4);
+    background-color: var(--surface-soft);
+}
+
+#studentMessage,
+#teacherReply {
+    min-height: 50px;
+    max-height: 120px;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background-color: var(--surface);
+    box-shadow: none;
+    resize: none;
+    padding: 14px var(--space-4);
+}
+
+#studentMessage:focus,
+#teacherReply:focus {
+    box-shadow: inset 0 1px 0 var(--primary);
+}
+
+.messageInputArea {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+#studentDMInput {
+    min-height: 40px;
+    height: 40px;
+    resize: none;
+    box-shadow: none;
+    border-color: var(--border);
+}
+
+.messageInputArea button {
+    flex: 0 0 auto;
+    min-height: 40px;
+}
+
+.sentMessage,
+.receivedMessage {
+    position: relative;
+    display: flex;
+    max-width: min(72%, 560px);
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    text-align: left;
+    word-break: break-word;
+    box-shadow: var(--shadow-sm);
+}
+
+.sentMessage {
+    align-self: flex-end;
+    background-color: var(--primary);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.receivedMessage {
+    align-self: flex-start;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+.messageContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: 100%;
+}
+
+.sentMessage small,
+.receivedMessage small {
+    display: block;
+    font-size: 0.68rem;
+    text-align: right;
+    margin-top: var(--space-1);
+}
+
+.sentMessage small {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.receivedMessage small {
+    color: var(--text-muted);
+}
+
+.dateSeparator {
+    align-self: center;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-sm);
+}
+
+.deleteMessageButton {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 22px;
+    min-width: 22px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0;
+    opacity: 0;
+    border-radius: 50%;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--danger);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sentMessage:hover .deleteMessageButton,
+.receivedMessage:hover .deleteMessageButton {
+    opacity: 1;
+}
+
+.deleteMessageButton:hover {
+    background-color: rgba(255, 59, 48, 0.08);
+}
+
+/* ─── Profile Details layout & badge styling ────────────────────────────────── */
+.profile-card {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.profile-header-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-6);
+}
+
+.profile-avatar-container {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin-bottom: var(--space-3);
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--surface);
+    box-shadow: var(--shadow);
+    background-color: var(--surface-soft);
+}
+
+.profile-header-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.profile-role-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: var(--space-1);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.profile-details-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+.profile-section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+    color: var(--primary);
+    letter-spacing: -0.01em;
+}
+
+.profile-info-group {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.profile-detail-item {
+    margin-bottom: var(--space-4);
+}
+
+.profile-detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.profile-detail-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-1);
+}
+
+.profile-detail-value {
+    font-size: 0.92rem;
+    color: var(--text);
+    word-break: break-all;
+}
+
+.profile-detail-value textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.profile-photo-edit-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    width: 100%;
+}
+
+.profile-photo-edit-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.profile-photo-edit-row span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ─── Scrollbar visual enhancement ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+}
+
+/* ─── Responsive Layout Refinements & Media Queries ───────────────────────── */
+@media (max-width: 868px) {
+    body:not(.auth-page) {
+        padding-bottom: var(--space-5);
+    }
+
+    main {
+        width: calc(100% - var(--space-4) * 2);
+    }
+
+    #topControls,
+    .topBar {
+        position: static;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding: var(--space-3) var(--space-4);
+        margin-bottom: var(--space-4);
+        min-height: auto;
+    }
+
+    .topBar h1 {
+        width: 100%;
+    }
+
+    .topButtons {
+        flex-wrap: wrap;
+    }
+
+    button,
+    input[type="submit"] {
+        min-height: 38px;
+    }
+
+    .filter-bar,
+    .messageInputArea {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #courseFilter,
+    #searchBox {
+        flex-basis: auto;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .auth-card {
+        padding: var(--space-5) var(--space-4);
+    }
+
+    #chatLayout,
+    .dmContainer {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    #chatSidebar,
+    .studentSidebar {
+        width: 100%;
+        flex: 0 0 auto;
+        max-height: 200px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    #chatContainer,
+    #teacherChatContainer,
+    .chatArea {
+        min-height: 400px;
+    }
+
+    .sentMessage,
+    .receivedMessage {
+        max-width: 88%;
+    }
+    
+    .profile-details-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 868px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Dynamic Navigation Dropdown & Menus ───────────────────────────────────── */
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+    order: 5;
+}
+
+.nav-dropdown .dropdown-trigger {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    min-height: 34px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+    line-height: 1;
+}
+
+.nav-dropdown .dropdown-trigger:hover {
+    background-color: var(--surface-hover);
+    color: var(--text);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 42px;
+    left: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    width: 200px;
+    padding: 6px;
+    z-index: 999;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}

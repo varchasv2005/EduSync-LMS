@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Chat Room - LMS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="topControls">
+        <button type="button" onclick="window.location.href='teacher-dashboard.html'">Close</button>
+        <button type="button" id="themeButton" onclick="toggleTheme()" title="Toggle theme">◐</button>
+    </header>
+
+    <div id="chatLayout">
+        <aside id="chatSidebar">
+            <h3>Students</h3>
+            <div id="chatList"></div>
+        </aside>
+
+        <main id="teacherChatContainer">
+            <div id="chatHeader">Select a student</div>
+            <div id="teacherChatBox"></div>
+            <textarea id="teacherReply" placeholder="Type a message..."></textarea>
+        </main>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>

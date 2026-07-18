@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam & Marks - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="goToDashboard()">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+
+    <h1>Examinations & Academic Grades</h1>
+    <hr>
+
+    <!-- Admin View: Create and schedule exams -->
+    <div id="adminExamsScheduler" style="display:none;">
+        <div class="profile-details-layout">
+            <div class="profile-info-group">
+                <h3>Schedule New Examination</h3>
+                <form id="examCreationForm">
+                    <label for="examNameInput">Exam Title</label>
+                    <input type="text" id="examNameInput" placeholder="e.g. Mid Semester 2026, Quiz 1" required>
+
+                    <label for="schedulerCourseSelect">Applicable Course Track</label>
+                    <select id="schedulerCourseSelect" required>
+                        <option value="">Select Course</option>
+                    </select>
+
+                    <label for="examTotalMarksInput">Total Marks</label>
+                    <input type="number" id="examTotalMarksInput" value="100" min="1" required>
+
+                    <label for="examDateInput">Scheduled Date</label>
+                    <input type="date" id="examDateInput" required>
+
+                    <button type="submit" id="createExamBtn" style="margin-top:15px; width:100%;">Publish Exam Schedule</button>
+                </form>
+            </div>
+
+            <div class="profile-info-group">
+                <h3>Scheduled Exams list</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam Name</th>
+                            <th>Course</th>
+                            <th>Max Marks</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedulerExamListBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center; color:var(--text-muted);">Loading exams schedules...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher View: Grade students -->
+    <div id="teacherGradesContainer" style="display:none;">
+        <div class="card" style="margin-bottom:24px; padding:20px;">
+            <h3>Academic Grading Panel</h3>
+            <div class="filter-bar" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+                <div style="flex:1; min-width:200px;">
+                    <label for="gradingExamSelect">Select Exam Track</label>
+                    <select id="gradingExamSelect">
+                        <option value="">Select Exam</option>
+                    </select>
+                </div>
+                <div style="flex:1; min-width:200px;">
+                    <label for="gradingSectionSelect">Select Class Section</label>
+                    <select id="gradingSectionSelect">
+                        <option value="">Select Section</option>
+                    </select>
+                </div>
+                <div style="flex:1; min-width:200px;">
+                    <label for="gradingSubjectSelect">Select Subject</label>
+                    <select id="gradingSubjectSelect">
+                        <option value="">Select Subject</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="button" onclick="loadGradingRoster()">Load Grade Sheet</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Student Roster Grades</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Marks Obtained</th>
+                        <th>Letter Grade</th>
+                        <th>Remarks / Comments</th>
+                    </tr>
+                </thead>
+                <tbody id="gradingRosterBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; color:var(--text-muted);">Please configure parameters and click Load.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+                <button type="button" id="submitGradingBtn" onclick="submitGradingRoster()" style="min-width:180px;">Submit Marks Sheet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student View: View results & GPA -->
+    <div id="studentGradesContainer" style="display:none;">
+        <div class="profile-details-layout" style="margin-bottom: 24px;">
+            <div class="profile-info-group" style="text-align:center; padding:20px;">
+                <h4 style="margin:0;">Semester SGPA</h4>
+                <div id="gradeSgpaVal" style="font-size:2.4rem; font-weight:800; color:var(--primary); margin:10px 0;">0.00</div>
+            </div>
+            <div class="profile-info-group" style="text-align:center; padding:20px;">
+                <h4 style="margin:0;">Cumulative CGPA</h4>
+                <div id="gradeCgpaVal" style="font-size:2.4rem; font-weight:800; color:var(--success); margin:10px 0;">0.00</div>
+            </div>
+            <div class="profile-info-group" style="text-align:center; padding:20px;">
+                <h4 style="margin:0;">Credits Earned</h4>
+                <div id="gradeCreditsVal" style="font-size:2.4rem; font-weight:800; color:#8b5cf6; margin:10px 0;">0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Grade Card & Transcripts</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exam Track</th>
+                        <th>Subject Name</th>
+                        <th>Marks Secured</th>
+                        <th>Secured Grade</th>
+                        <th>Teacher Comments</th>
+                        <th>Declaration Date</th>
+                    </tr>
+                </thead>
+                <tbody id="studentGradesTableBody">
+                    <tr>
+                        <td colspan="6" style="text-align:center;">Loading your transcripts summary...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    function goToDashboard() {
+        const role = localStorage.getItem("userRole");
+        if (role === "admin") window.location.href = "admin-dashboard.html";
+        else if (role === "teacher") window.location.href = "teacher-dashboard.html";
+        else window.location.href = "student-dashboard.html";
+    }
+</script>
+
+<script type="module" src="js/script.js"></script>
+
+<script type="module">
+    const role = localStorage.getItem("userRole");
+    if (role === "admin") {
+        document.getElementById("adminExamsScheduler").style.display = "block";
+    } else if (role === "teacher") {
+        document.getElementById("teacherGradesContainer").style.display = "block";
+    } else {
+        document.getElementById("studentGradesContainer").style.display = "block";
+    }
+</script>
+
+</body>
+
+</html>

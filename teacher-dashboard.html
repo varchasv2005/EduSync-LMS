@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - LMS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="topControls">
+        <button type="button" onclick="window.location.href='teacher-profile-erp.html'">My Profile</button>
+        <button type="button" onclick="window.location.href='teacher-attendance.html'">Mark Attendance</button>
+        <button type="button" onclick="window.location.href='timetable-management.html'">Timetable</button>
+        <button type="button" onclick="window.location.href='exam-management.html'">Upload Grades</button>
+        <button type="button" onclick="window.location.href='admin-leaves.html'">Leave Recommendations</button>
+        <button type="button" onclick="window.location.href='teacher-chat.html'">Chat Room</button>
+        <button type="button" onclick="window.location.href='teacher-select-assignment.html'">Select Class</button>
+        <button type="button" onclick="logout()">Logout</button>
+        <button type="button" id="themeButton" onclick="toggleTheme()" title="Toggle theme">◐</button>
+    </header>
+
+    <main>
+        <h1>Teacher Dashboard</h1>
+        <hr>
+
+        <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap;">
+            <button type="button" onclick="window.location.href='student-list.html'">View Student List</button>
+            <button type="button" onclick="window.location.href='teacher-assignments.html'">Manage Assignments</button>
+        </div>
+
+        <div id="announcementEditorBox" class="card">
+            <h3>Publish University/Department Notice</h3>
+            <form id="announcementForm">
+                <label for="noticeTitleInput">Notice Title</label>
+                <input type="text" id="noticeTitleInput" placeholder="Enter notice header title" required>
+
+                <label for="noticeCategorySelect">Category Channel</label>
+                <select id="noticeCategorySelect" required>
+                    <option value="Department">Department Notice</option>
+                    <option value="University">University Notice</option>
+                    <option value="Placement">Placement Notice</option>
+                    <option value="Scholarship">Scholarship Notice</option>
+                    <option value="Emergency">Emergency Notice</option>
+                </select>
+
+                <label for="noticeMessageText">Notice Description / Message</label>
+                <textarea id="noticeMessageText" rows="4" placeholder="Enter full details here..." required></textarea>
+
+                <button type="submit" id="publishNoticeBtn" style="margin-top:10px; width:100%;">Publish Notice</button>
+            </form>
+        </div>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>

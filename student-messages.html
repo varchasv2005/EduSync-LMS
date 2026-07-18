@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Messages - LMS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topBar">
+        <h1>Student Messages</h1>
+        <div class="topButtons">
+            <button id="themeButton" onclick="toggleTheme()" title="Toggle theme">◐</button>
+            <button onclick="window.location.href='student-dashboard.html'">Dashboard</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="dmContainer">
+        <aside class="studentSidebar">
+            <h3>Students</h3>
+            <div id="studentContactList"></div>
+        </aside>
+
+        <main class="chatArea">
+            <h2 id="dmHeader">Select a Student</h2>
+            <div id="studentDMBox"></div>
+            <div class="messageInputArea">
+                <textarea id="studentDMInput" placeholder="Type a message..." rows="2"></textarea>
+                <button onclick="sendStudentDM()">Send</button>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>

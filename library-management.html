@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Library - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="goToDashboard()">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main>
+
+    <h1>Central University Library</h1>
+    <hr>
+
+    <!-- Student View: Search & History -->
+    <div id="studentLibraryContainer" style="display:none;" class="profile-details-layout">
+        <div class="profile-info-group">
+            <h3>Library Book Catalog</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>ISBN</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="libraryCatalogBody">
+                    <tr>
+                        <td colspan="4" style="text-align:center;">Loading catalog...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="profile-info-group" style="flex:2;">
+            <h3>My Borrowing History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Returned Date</th>
+                        <th>Accrued Fine</th>
+                    </tr>
+                </thead>
+                <tbody id="libraryHistoryBody">
+                    <tr>
+                        <td colspan="6" style="text-align:center;">Loading borrowing history...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Admin View: Management forms & checked out lists -->
+    <div id="adminLibraryContainer" style="display:none;">
+        <div class="profile-details-layout" style="margin-bottom:24px;">
+            <div class="profile-info-group">
+                <h3>Catalog New Book</h3>
+                <form id="bookCreationForm">
+                    <label for="bookTitleInput">Book Title</label>
+                    <input type="text" id="bookTitleInput" placeholder="Book Title" required>
+
+                    <label for="bookAuthorInput">Author Name</label>
+                    <input type="text" id="bookAuthorInput" placeholder="Author" required>
+
+                    <label for="bookIsbnInput">ISBN Number</label>
+                    <input type="text" id="bookIsbnInput" placeholder="ISBN (optional)">
+
+                    <button type="submit" style="margin-top:15px; width:100%;">Add to Catalog</button>
+                </form>
+            </div>
+
+            <div class="profile-info-group">
+                <h3>Issue Book Out</h3>
+                <form id="bookIssueForm">
+                    <label for="issueBookSelect">Select Available Book</label>
+                    <select id="issueBookSelect" required>
+                        <option value="">Select Book</option>
+                    </select>
+
+                    <label for="issueStudentIdInput">Recipient Student ID</label>
+                    <input type="text" id="issueStudentIdInput" placeholder="e.g. STU0001" required>
+
+                    <label for="issueDueDateInput">Return Due Date</label>
+                    <input type="date" id="issueDueDateInput" required>
+
+                    <button type="submit" style="margin-top:15px; width:100%;">Issue Book</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="profile-details-layout">
+            <div class="profile-info-group">
+                <h3>Library Catalog List</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminBooksBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center; color:var(--text-muted);">Loading books...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="profile-info-group">
+                <h3>Checked Out Book Roster</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Book Title</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Fine Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminIssuesBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center; color:var(--text-muted);">Loading active checkouts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    function goToDashboard() {
+        const role = localStorage.getItem("userRole");
+        if (role === "admin") window.location.href = "admin-dashboard.html";
+        else window.location.href = "student-dashboard.html";
+    }
+</script>
+
+<script type="module" src="js/script.js"></script>
+
+<script type="module">
+    const role = localStorage.getItem("userRole");
+    if (role === "admin") {
+        document.getElementById("adminLibraryContainer").style.display = "block";
+    } else {
+        document.getElementById("studentLibraryContainer").style.display = "block";
+    }
+</script>
+
+</body>
+
+</html>

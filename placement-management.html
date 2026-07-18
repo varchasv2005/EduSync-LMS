@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Management - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header id="topControls">
+    <button onclick="window.location.href='admin-dashboard.html'">Dashboard</button>
+    <button onclick="logout()">Logout</button>
+    <button id="themeButton" onclick="toggleTheme()">◐</button>
+</header>
+
+<main id="adminPlacementsContainer">
+
+    <h1>Placement Cell Administration</h1>
+    <hr>
+
+    <div class="profile-details-layout" style="margin-bottom:24px;">
+        <!-- Post Jobs -->
+        <div class="profile-info-group">
+            <h3>Publish Campus Recruitment Job</h3>
+            <form id="jobPostingForm">
+                <label for="jobCompanyInput">Company Name</label>
+                <input type="text" id="jobCompanyInput" placeholder="e.g. Google, Microsoft" required>
+
+                <label for="jobTitleInput">Job Profile / Designation</label>
+                <input type="text" id="jobTitleInput" placeholder="e.g. Software Engineer" required>
+
+                <label for="jobSalaryInput">CTC / Package (Per Annum)</label>
+                <input type="number" id="jobSalaryInput" placeholder="Salary Package value" required min="1">
+
+                <label for="jobCgpaInput">Minimum Cutoff CGPA</label>
+                <input type="number" id="jobCgpaInput" placeholder="e.g. 7.5" step="0.1" max="10" min="0" required>
+
+                <label for="jobDescInput">Job Description & Roles</label>
+                <textarea id="jobDescInput" placeholder="Enter roles and requirements"></textarea>
+
+                <button type="submit" id="createJobBtn" style="margin-top:15px; width:100%;">Publish Job Posting</button>
+            </form>
+        </div>
+
+        <!-- Postings list -->
+        <div class="profile-info-group" style="flex:2;">
+            <h3>Active Campus Recruitment Postings</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Designation</th>
+                        <th>Package (LPA)</th>
+                        <th>CGPA Eligibility</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="adminJobsListBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; color:var(--text-muted);">Loading active job schedules...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Applicants & Statuses -->
+    <div class="card">
+        <h3>Campus Placement Applications & Selection Board</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Candidate Detail</th>
+                    <th>Recruitment Posting</th>
+                    <th>CGPA Score</th>
+                    <th>Selection Status</th>
+                    <th>Offer Letter link</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="adminApplicationsListBody">
+                <tr>
+                    <td colspan="6" style="text-align:center; color:var(--text-muted);">Loading student applicants roster...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>

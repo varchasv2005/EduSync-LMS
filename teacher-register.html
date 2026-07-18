@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration - EduSync</title>
+    <link rel="icon" type="image/svg+xml" href="assets/edusync-logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <div class="auth-logo">
+                <img src="assets/edusync-logo.svg" alt="EduSync logo">
+            </div>
+
+            <h1>Teacher Registration</h1>
+
+            <p class="auth-subtitle">
+                Create a teacher account to get started.
+            </p>
+
+            <form id="teacherRegisterForm">
+
+                <label for="teacherName">Name</label>
+                <input
+                    type="text"
+                    id="teacherName"
+                    minlength="3"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="teacherUsername">Username</label>
+                <input
+                    type="text"
+                    id="teacherUsername"
+                    placeholder="Choose a username"
+                    required
+                >
+
+                <label for="teacherEmail">E-mail</label>
+                <input
+                    type="email"
+                    id="teacherEmail"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <label for="teacherPassword">Password</label>
+                <input
+                    type="password"
+                    id="teacherPassword"
+                    minlength="8"
+                    placeholder="Choose a secure password"
+                    required
+                >
+
+                <label for="teacherKey">Teacher Registration Key</label>
+                <input
+                    type="password"
+                    id="teacherKey"
+                    placeholder="Enter registration key"
+                    required
+                >
+
+                <input type="submit" value="Register">
+
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account?</p>
+
+                <button
+                    type="button"
+                    class="secondaryButton"
+                    onclick="window.location.href='login.html'"
+                >
+                    Back to Login
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <button
+        id="themeButton"
+        onclick="toggleTheme()"
+        title="Toggle theme"
+    >
+        ◐
+    </button>
+
+    <script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>
